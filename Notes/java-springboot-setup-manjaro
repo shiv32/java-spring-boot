@@ -1,0 +1,262 @@
+If you're setting up a **Manjaro XFCE** machine for **Java + IntelliJ IDEA + Spring Boot** development, here's a practical setup order.
+
+## 1. Update the system
+
+```bash
+sudo pacman -Syu
+reboot
+```
+
+---
+
+## 2. Install development tools
+
+```bash
+sudo pacman -S base-devel git curl wget unzip zip
+```
+
+Optional:
+
+```bash
+sudo pacman -S htop tree neofetch
+```
+
+---
+
+## 3. Install JDK (LTS)
+
+Install Java 21 (recommended for new Spring Boot projects):
+
+```bash
+sudo pacman -S jdk21-openjdk
+```
+
+Verify:
+
+```bash
+java --version
+javac --version
+```
+
+---
+
+## 4. Set JAVA_HOME
+
+Find the installation:
+
+```bash
+archlinux-java status
+```
+
+Example:
+
+```text
+Available Java environments:
+  java-21-openjdk (default)
+```
+
+Edit:
+
+```bash
+nano ~/.bashrc
+```
+
+Add:
+
+```bash
+export JAVA_HOME=/usr/lib/jvm/java-21-openjdk
+export PATH=$JAVA_HOME/bin:$PATH
+```
+
+Reload:
+
+```bash
+source ~/.bashrc
+```
+
+Verify:
+
+```bash
+echo $JAVA_HOME
+```
+
+---
+
+## 5. Install IntelliJ IDEA Community
+
+Using pacman:
+
+```bash
+sudo pacman -S intellij-idea-community-edition
+```
+
+Or install Ultimate via the JetBrains Toolbox App if you have a license.
+
+---
+
+## 6. Install Maven
+
+```bash
+sudo pacman -S maven
+```
+
+Verify:
+
+```bash
+mvn -version
+```
+
+---
+
+## 7. Install Gradle
+
+```bash
+sudo pacman -S gradle
+```
+
+Verify:
+
+```bash
+gradle -version
+```
+
+(Spring Boot projects often use the Gradle Wrapper, so a system Gradle installation is optional.)
+
+---
+
+## 8. Install Git
+
+```bash
+sudo pacman -S git
+```
+
+Configure:
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+```
+
+---
+
+## 9. Install Docker
+
+```bash
+sudo pacman -S docker docker-compose
+```
+
+Enable:
+
+```bash
+sudo systemctl enable --now docker
+```
+
+Add your user:
+
+```bash
+sudo usermod -aG docker $USER
+```
+
+Log out and back in.
+
+Test:
+
+```bash
+docker run hello-world
+```
+
+---
+
+## 10. Install Database (optional)
+
+### PostgreSQL
+
+```bash
+sudo pacman -S postgresql
+```
+
+### MySQL/MariaDB
+
+```bash
+sudo pacman -S mariadb
+```
+
+---
+
+## 11. Install VS Code (optional)
+
+```bash
+sudo pacman -S code
+```
+
+Useful for quick editing alongside IntelliJ.
+
+---
+
+## 12. IntelliJ Plugins
+
+Install these from the IntelliJ Marketplace if needed:
+
+* Spring Boot
+* Lombok
+* Database Tools (Ultimate edition)
+* Docker
+* GitHub
+
+---
+
+## 13. Create Your First Spring Boot Project
+
+Use IntelliJ IDEA Community Edition:
+
+* File → New Project
+* Spring Boot
+* JDK 21
+* Maven or Gradle
+* Add dependencies:
+
+  * Spring Web
+  * Spring Data JPA
+  * Validation
+  * PostgreSQL Driver (or MySQL Driver)
+  * Lombok (optional)
+
+Or generate it from Spring Initializr.
+
+---
+
+## 14. Useful Tools
+
+```bash
+sudo pacman -S jq
+sudo pacman -S tmux
+sudo pacman -S ripgrep
+sudo pacman -S fd
+```
+
+---
+
+## 15. Verify Everything
+
+```bash
+java --version
+javac --version
+mvn -version
+gradle -version
+git --version
+docker --version
+```
+
+### Recommended Java Backend Development Stack
+
+* **OS:** Manjaro XFCE
+* **JDK:** OpenJDK 21 LTS
+* **IDE:** IntelliJ IDEA Community
+* **Build:** Maven (or Gradle)
+* **Framework:** Spring Boot
+* **Version Control:** Git
+* **Containerization:** Docker
+* **Database:** PostgreSQL
+* **API Testing:** Postman or `curl`
+
+This setup is well-suited for learning and building modern Java backend applications with Spring Boot, REST APIs, and microservices.

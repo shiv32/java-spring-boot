@@ -1,0 +1,61 @@
+On **Manjaro XFCE**, you have several ways to install Postman.
+
+## Method 1 (Recommended): Install with pacman
+
+```bash
+sudo pacman -S postman
+```
+
+Launch it:
+
+```bash
+postman
+```
+
+Or open it from the XFCE application menu.
+
+---
+
+## Method 2: Install with Pamac (GUI)
+
+1. Open **Add/Remove Software** (Pamac).
+2. Search for **Postman**.
+3. Click **Install**.
+4. Click **Apply**.
+
+---
+
+## Verify Installation
+
+Check the version:
+
+```bash
+postman --version
+```
+
+Or simply start it:
+
+```bash
+postman
+```
+
+---
+
+## First Use
+
+1. Launch Postman.
+2. You can **Skip Sign In** if you only want to test APIs locally.
+3. Click **New** → **HTTP Request**.
+4. Enter your API URL, for example:
+
+   ```
+   http://localhost:8080/
+   ```
+5. Select the **GET** method.
+6. Click **Send**.
+
+If your Spring Boot application is running, you should see the response from your API.
+
+### Alternative
+
+Many developers also use Bruno, an open-source API client that stores collections as plain files, making it easy to keep them under Git version control.

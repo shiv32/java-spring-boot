@@ -1,0 +1,123 @@
+A basic Spring Boot project using Spring Initializr can be created in just a few steps.
+
+## 1. Open Spring Initializr
+
+Go to the Spring Initializr website (or use the built-in wizard in IntelliJ IDEA).
+
+## 2. Choose Project
+
+* **Project:** Maven
+* **Language:** Java
+
+## 3. Choose Spring Boot Version
+
+Select the latest stable version (avoid snapshots or milestones unless you need them).
+
+## 4. Project Metadata
+
+Example:
+
+* **Group:** `com.example`
+* **Artifact:** `demo`
+* **Name:** `demo`
+* **Package name:** `com.example.demo`
+* **Packaging:** `Jar`
+* **Java:** `21`
+
+## 5. Add Dependencies
+
+For a basic REST API, add:
+
+* Spring Web
+
+Optional (common additions):
+
+* Spring Boot DevTools
+* Lombok
+* Spring Data JPA
+* PostgreSQL Driver
+* Validation
+
+## 6. Generate the Project
+
+Click **Generate** and download the ZIP.
+
+## 7. Open in IntelliJ IDEA
+
+* File → Open
+* Select the extracted project folder.
+* Wait for Maven to download dependencies.
+
+## 8. Project Structure
+
+```text
+demo/
+├── src
+│   ├── main
+│   │   ├── java
+│   │   │   └── com/example/demo
+│   │   │       └── DemoApplication.java
+│   │   └── resources
+│   │       └── application.properties
+│   └── test
+├── pom.xml
+```
+
+## 9. Create a Controller
+
+Create `HelloController.java`:
+
+```java
+package com.example.demo;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class HelloController {
+
+    @GetMapping("/")
+    public String hello() {
+        return "Hello Spring Boot!";
+    }
+}
+```
+
+## 10. Run the Application
+
+From IntelliJ:
+
+* Right-click `DemoApplication`
+* **Run**
+
+Or from the terminal:
+
+```bash
+./mvnw spring-boot:run
+```
+
+## 11. Test
+
+Open a browser or use `curl`:
+
+```bash
+curl http://localhost:8080/
+```
+
+Output:
+
+```
+Hello Spring Boot!
+```
+
+### Typical beginner dependency progression
+
+1. ✅ Spring Web
+2. Spring Boot DevTools
+3. Validation
+4. Spring Data JPA
+5. PostgreSQL Driver
+6. Spring Security
+7. Spring Boot Actuator
+
+This progression lets you start with a simple REST API and gradually build a full backend application.

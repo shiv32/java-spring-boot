@@ -1,0 +1,11 @@
+Recommended development tools for your Java + Spring Boot setup
+
+	OpenJDK 21
+	IntelliJ IDEA Community
+	Maven
+	Git
+	PostgreSQL
+	Postman
+	Docker
+
+This is a solid backend development environment for Spring Boot projects.
