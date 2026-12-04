@@ -9,3 +9,8 @@ Recommended development tools for your Java + Spring Boot setup
 	Docker
 
 This is a solid backend development environment for Spring Boot projects.
+--------------------------------------------------------------------------
+The default keyboard shortcut to format code in IntelliJ IDEA is
+Ctrl + Alt + L on Windows/Linux and
+ ⌥ + ⌘ + L (Option + Command + L) on macOS.
+ --------------------------------------------------------------------------
