@@ -1,0 +1,24 @@
+`org/apache/maven/project/ProjectUtils` is a Java class path associated with Apache Maven.
+
+If you are seeing this error:
+
+```plaintext
+java.lang.NoClassDefFoundError:
+org/apache/maven/project/ProjectUtils
+```
+
+It may be a **Maven version compatibility issue with IntelliJ IDEA**.
+
+### **Fix in IntelliJ IDEA**
+
+1. Open **Settings**.
+2. Navigate to **Build, Execution, Deployment → Build Tools → Maven**.
+3. Find **Maven home path**.
+4. Change it to **Bundled (Maven 3)**.
+5. Click Apply.
+6. Reload your Maven project.
+
+This is a documented IntelliJ issue involving Maven 3.10.3.
+Maven 3.10.2 or IntelliJ's bundled Maven 3.9.16 worked as workarounds in the reported case.
+
+
