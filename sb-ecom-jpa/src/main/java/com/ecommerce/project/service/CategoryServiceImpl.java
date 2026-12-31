@@ -1,5 +1,5 @@
 package com.ecommerce.project.service;
-import com.ecommerce.project.com.ecommerce.project.repositories.CategoryRepository;
+import com.ecommerce.project.repositories.CategoryRepository;
 import com.ecommerce.project.model.Category;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
